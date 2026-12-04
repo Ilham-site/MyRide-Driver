@@ -445,6 +445,10 @@
               <img src="${avatarUrl}" class="w-12 h-12 rounded-full border-2 border-gray-500 object-cover">
               <div>
                 <h3 class="font-bold text-sm text-white">${job.customerName || 'Pelanggan'}</h3>
+                <p class="text-xs text-emerald-400 font-bold mt-0.5">
+                <i class="fa-solid fa-phone mr-1"></i> 
+                <a href="tel:${job.customerPhone || ''}" class="underline">${job.customerPhone || 'Tiada No. Telefon'}</a>
+                </p>
                 <p class="text-[10px] text-gray-400 mt-1"><i class="fa-solid fa-users mr-1"></i> <span>${job.passengerCount || 1}</span> Penumpang</p>
                 <p class="text-xs text-gray-400 italic mt-0.5">"${job.notes || 'Tiada pesanan khas'}"</p>
               </div>
@@ -508,6 +512,11 @@
             
             <div class="pt-1">
               <h4 class="font-bold text-sm text-white">${job.customerName || 'Pelanggan'}</h4>
+              <p class="text-xs text-emerald-400 font-bold mt-0.5">
+              <i class="fa-solid fa-phone mr-1"></i> 
+              <a href="tel:${job.customerPhone || ''}" class="underline">${job.customerPhone || 'Tiada No. Telefon'}</a>
+              </p>
+              <p class="text-xs text-gray-400 mt-1">📍 <strong>Pick Up:</strong> ${job.pickupAddress}</p>
               <p class="text-xs text-gray-400 mt-1">📍 <strong>Pick Up:</strong> ${job.pickupAddress}</p>
               <p class="text-xs text-gray-400">🏁 <strong>Drop Off:</strong> ${job.dropoffAddress}</p>
               <p class="text-[11px] font-bold text-amber-400 mt-1">Tambang: RM ${Math.round(job.finalPrice || 0)}</p>
@@ -720,6 +729,7 @@
         status: newStatus,
         driverId: currentDriver.uid,
         driverName: currentDriver.displayName,
+        driverPhone: driverProfileData.phone || '',
         driverPhoto: currentDriver.photoURL,
         driverCarModel: driverProfileData.carModel,
         driverCarPlate: driverProfileData.carPlate,
