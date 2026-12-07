@@ -65,8 +65,11 @@
       </div>
       <div class="bg-gray-800 p-3 rounded-xl border border-gray-700 flex justify-between items-center">
         <div>
-          <span class="text-[10px] text-gray-400 block uppercase font-bold">Penilaian</span>
-          <span class="text-xl font-black text-amber-400"><i class="fa-solid fa-star text-amber-400 text-sm"></i> 5.0</span>
+          <span class="text-[10px] text-gray-400 block uppercase font-bold">Penilaian & Jantina</span>
+          <span class="text-xl font-black text-amber-400">
+            <i class="fa-solid fa-star text-amber-400 text-sm"></i> 5.0 
+            <span id="driverGenderBadge" class="text-[10px] bg-gray-700 text-gray-200 px-2 py-0.5 rounded-full ml-1 align-middle">-</span>
+          </span>
         </div>
         <i class="fa-solid fa-award text-2xl text-gray-600"></i>
       </div>
@@ -100,10 +103,17 @@
 
   <!-- Modal First Time Driver Registration -->
   <div id="firstTimeDriverModal" class="hidden fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4">
-    <div class="bg-gray-800 border border-gray-700 p-6 rounded-2xl shadow-2xl w-full max-w-sm space-y-4">
+    <div class="bg-gray-800 border border-gray-700 p-6 rounded-2xl shadow-2xl w-full max-w-sm space-y-3">
       <h2 class="text-lg font-bold text-amber-400 text-center">Profil Pemandu (Kali Pertama)</h2>
-      <p class="text-[10px] text-gray-400 text-center mb-4">Sila daftarkan maklumat anda. Data ini akan dipaparkan kepada pelanggan.</p>
+      <p class="text-[10px] text-gray-400 text-center">Sila daftarkan maklumat anda. Data ini akan dipaparkan kepada pelanggan.</p>
       
+      <div>
+        <label class="text-xs font-bold text-gray-300 block mb-1">Jantina <span class="text-[10px] text-emerald-400 font-normal">(Auto-detect dari nama)</span></label>
+        <select id="regGender" class="w-full p-2 border border-gray-600 rounded-lg bg-gray-700 text-white text-sm focus:border-amber-400 focus:outline-none">
+          <option value="Lelaki">Lelaki</option>
+          <option value="Perempuan">Perempuan</option>
+        </select>
+      </div>
       <div>
         <label class="text-xs font-bold text-gray-300 block mb-1">No. Telefon</label>
         <input type="tel" id="regPhone" class="w-full p-2 border border-gray-600 rounded-lg bg-gray-700 text-white text-sm focus:border-amber-400 focus:outline-none" placeholder="Cth: 0123456789">
@@ -227,12 +237,69 @@
 
     let tempOrderId = null;
     let tempOriginalPrice = 0;
-    let tempBookingType = 'now'; // Menyimpan type pesanan waktu click Accept
+    let tempBookingType = 'now';
 
     let driverLocation = { lat: 2.9289, lng: 101.7801 }; 
 
     let totalIncomingOrders = 0;
     let totalAcceptedOrders = 0;
+
+    // -----------------------------------------------------------------
+    // AUTO DETECT JANTINA BERDASARKAN NAMA
+    // -----------------------------------------------------------------
+    function detectGenderFromName(fullName) {
+      if (!fullName) return "Lelaki";
+      const clean = fullName.toLowerCase().replace(/[^a-z\s\/]/g, ' ');
+      const tokens = clean.split(/\s+/).filter(Boolean);
+
+      // Penanda kuat nama Malaysia (Binti / Bin / A/P / A/L)
+      if (tokens.includes('binti') || tokens.includes('bt') || tokens.includes('bte') || clean.includes('a/p') || tokens.includes('ap')) {
+        return "Perempuan";
+      }
+      if (tokens.includes('bin') || tokens.includes('b') || clean.includes('a/l') || tokens.includes('al')) {
+        return "Lelaki";
+      }
+
+      // Kata kunci nama umum Perempuan (Melayu, Cina, India, Antarabangsa)
+      const femaleKeywords = [
+        'siti', 'nur', 'noor', 'nor', 'nurul', 'puteri', 'putri', 'fatimah', 'aisyah', 'aishah',
+        'aminah', 'zainab', 'khadijah', 'mariam', 'maryam', 'hajar', 'sarah', 'sara', 'hana',
+        'hannah', 'nabila', 'nabihah', 'nadia', 'nadiah', 'natasha', 'natasya', 'syafiqah',
+        'shafiqah', 'syahirah', 'shahirah', 'izzah', 'izzati', 'alia', 'alya', 'amira', 'amirah',
+        'anis', 'anisa', 'annis', 'farah', 'farhana', 'intan', 'sofia', 'sophia', 'balqis',
+        'qistina', 'batrisyia', 'damia', 'aleeya', 'aliya', 'dayang', 'che', 'ku', 'tengku',
+        'mei', 'ling', 'xin', 'yi', 'hui', 'ying', 'yan', 'jia', 'wei', 'li', 'wen',
+        'priya', 'devi', 'kavitha', 'anita', 'rani', 'lakshmi', 'divya', 'sharmila', 'deepa',
+        'rachel', 'michelle', 'jessica', 'emily', 'chloe', 'grace', 'claire', 'amy', 'ashley'
+      ];
+
+      // Kata kunci nama umum Lelaki
+      const maleKeywords = [
+        'muhammad', 'mohammad', 'mohd', 'muhd', 'ahmad', 'amir', 'amirul', 'aiman', 'afiq',
+        'akmal', 'alif', 'aliff', 'ariff', 'arif', 'azhar', 'azlan', 'azman', 'danial', 'daniel',
+        'fadzil', 'faiz', 'faizal', 'farid', 'firdaus', 'hafiz', 'hakim', 'harith', 'hazim',
+        'irfan', 'iskandar', 'izwan', 'izzat', 'khairul', 'luqman', 'lukman', 'naim', 'najmi',
+        'nasir', 'nizam', 'rafiq', 'rahman', 'razak', 'ridzuan', 'rizal', 'shafiq', 'syafiq',
+        'syahir', 'taufiq', 'umar', 'wan', 'zulkifli', 'zul', 'adam', 'haiqal', 'haikal',
+        'wei', 'jian', 'ming', 'jun', 'hao', 'yong', 'kang', 'boon', 'teck', 'chong', 'tan',
+        'kumar', 'raj', 'raju', 'suresh', 'ramesh', 'ganesh', 'vijay', 'arjun', 'avinash',
+        'john', 'david', 'michael', 'kevin', 'jason', 'ryan', 'bryan', 'alex', 'joshua'
+      ];
+
+      let femaleScore = 0;
+      let maleScore = 0;
+
+      tokens.forEach(token => {
+        if (femaleKeywords.includes(token)) femaleScore += 2;
+        if (maleKeywords.includes(token)) maleScore += 2;
+        // Corak akhiran nama Melayu perempuan (cth: -ah, -irah, -iqah)
+        if (token.length > 4 && (token.endsWith('irah') || token.endsWith('iqah') || token.endsWith('iyah') || token.endsWith('ina'))) {
+          femaleScore += 1;
+        }
+      });
+
+      return femaleScore > maleScore ? "Perempuan" : "Lelaki";
+    }
 
     // -----------------------------------------------------------------
     // UI TOAST NOTIFICATION
@@ -300,11 +367,22 @@
 
       const userRef = db.collection('users').doc(currentDriver.uid);
       const doc = await userRef.get();
+      const autoDetectedGender = detectGenderFromName(currentDriver.displayName);
 
       if (!doc.exists || !doc.data().carPlate || !doc.data().phone) {
+        // Set nilai dropdown jantina secara automatik berdasarkan nama
+        document.getElementById('regGender').value = autoDetectedGender;
         document.getElementById('firstTimeDriverModal').classList.remove('hidden');
       } else {
         driverProfileData = doc.data();
+        
+        // Jika profil lama belum ada field gender, kemaskini secara automatik
+        if (!driverProfileData.gender) {
+          driverProfileData.gender = autoDetectedGender;
+          await userRef.update({ gender: autoDetectedGender });
+        }
+
+        updateGenderBadgeUI(driverProfileData.gender);
         totalIncomingOrders = driverProfileData.totalOrders || 0;
         totalAcceptedOrders = driverProfileData.acceptedOrders || 0;
         updateAcceptanceRateUI();
@@ -313,19 +391,32 @@
       }
     }
 
+    function updateGenderBadgeUI(gender) {
+      const badge = document.getElementById('driverGenderBadge');
+      if (!badge) return;
+      badge.innerText = gender;
+      if (gender === 'Perempuan') {
+        badge.className = "text-[10px] bg-pink-600 text-white px-2 py-0.5 rounded-full ml-1 align-middle font-bold";
+      } else {
+        badge.className = "text-[10px] bg-blue-600 text-white px-2 py-0.5 rounded-full ml-1 align-middle font-bold";
+      }
+    }
+
     async function saveDriverProfile() {
+      const gender = document.getElementById('regGender').value;
       const phone = document.getElementById('regPhone').value;
       const model = document.getElementById('regCarModel').value;
       const color = document.getElementById('regCarColor').value;
       const plate = document.getElementById('regCarPlate').value.toUpperCase();
       const maxPass = document.getElementById('regMaxPassengers').value;
 
-      if (!phone || !model || !color || !plate || !maxPass) return showToast("Sila lengkapkan semua maklumat!", "error");
+      if (!gender || !phone || !model || !color || !plate || !maxPass) return showToast("Sila lengkapkan semua maklumat!", "error");
 
       const data = {
         uid: currentDriver.uid,
         name: currentDriver.displayName,
         email: currentDriver.email,
+        gender: gender,
         phone: phone,
         role: 'driver',
         carModel: `${model} (${color})`,
@@ -337,6 +428,7 @@
 
       await db.collection('users').doc(currentDriver.uid).set(data, { merge: true });
       driverProfileData = data;
+      updateGenderBadgeUI(gender);
       
       document.getElementById('firstTimeDriverModal').classList.add('hidden');
       showToast("Profil kenderaan berjaya disimpan!", "success");
@@ -387,13 +479,10 @@
               activeJobs.push(job);
               hasImmediateJob = true;
             } else if (job.status === 'SCHEDULED_ACCEPTED') {
-              // Simpan dalam array berbeza untuk paparan senarai menunggu berjadual
               scheduledJobs.push(job);
             }
           });
 
-          // Pemandu hanya SIBUK jika ada tugasan berstatus Segera (ACCEPTED/ARRIVED/IN_PROGRESS)
-          // Jika sekadar menunggu SCHEDULED_ACCEPTED, mereka boleh accept order lain
           isBusy = hasImmediateJob;
           
           renderActiveJobsUI();
@@ -403,7 +492,6 @@
              listenForOrders(); 
           }
 
-          // Alert pembatalan oleh pelanggan
           snapshot.docChanges().forEach(change => {
             if (change.type === "modified") {
               const changedJob = change.doc.data();
@@ -517,7 +605,6 @@
               <a href="tel:${job.customerPhone || ''}" class="underline">${job.customerPhone || 'Tiada No. Telefon'}</a>
               </p>
               <p class="text-xs text-gray-400 mt-1">📍 <strong>Pick Up:</strong> ${job.pickupAddress}</p>
-              <p class="text-xs text-gray-400 mt-1">📍 <strong>Pick Up:</strong> ${job.pickupAddress}</p>
               <p class="text-xs text-gray-400">🏁 <strong>Drop Off:</strong> ${job.dropoffAddress}</p>
               <p class="text-[11px] font-bold text-amber-400 mt-1">Tambang: RM ${Math.round(job.finalPrice || 0)}</p>
             </div>
@@ -537,13 +624,12 @@
         return showToast("Anda sedang dalam tugasan Segera. Sila selesaikan sebelum memulakan tugasan ini.", "error");
       }
       
-      // Tukar status kepada ACCEPTED. Ini akan memasukkan order ini ke dalam Active Jobs (Segera) dan trigger UI pelanggan.
       await db.collection('orders').doc(orderId).update({ status: 'ACCEPTED' });
       showToast("Tugasan berjadual telah diaktifkan menjadi tugasan segera!", "success");
     }
 
     // -----------------------------------------------------------------
-    // 5. PENGAGIHAN PESANAN MASUK
+    // 5. PENGAGIHAN PESANAN MASUK (TERMASUK FILTER DRIVER PEREMPUAN)
     // -----------------------------------------------------------------
     function listenForOrders() {
       if (incomingOrdersListener) incomingOrdersListener();
@@ -574,6 +660,11 @@
 
             if (order.rejectedBy && order.rejectedBy.includes(currentDriver.uid)) return;
 
+            // SEMAKAN KHAS: Jika pelanggan perempuan meminta pemandu perempuan sahaja
+            if (order.preferFemaleDriver === true && driverProfileData.gender !== 'Perempuan') {
+              return;
+            }
+
             const driverCapacity = driverProfileData.maxPassengers || 4;
             const orderPassengers = order.passengerCount || 1;
             if (orderPassengers > driverCapacity) return; 
@@ -602,11 +693,16 @@
                   ? `<span class="bg-amber-500 text-gray-900 px-2.5 py-0.5 rounded text-[10px] font-black">BERJADUAL: ${order.scheduledTime || 'N/A'}</span>` 
                   : `<span class="bg-emerald-500 text-gray-900 px-2.5 py-0.5 rounded text-[10px] font-black">SEGERA</span>`;
 
+              const femaleReqBadge = order.preferFemaleDriver
+                  ? `<span class="text-[10px] bg-pink-600 text-white px-2 py-0.5 rounded font-bold ml-1"><i class="fa-solid fa-venus mr-0.5"></i> Khas Pemandu Perempuan</span>`
+                  : '';
+
               html += `
                 <div class="bg-gray-700/60 p-4 rounded-xl border ${isScheduled ? 'border-amber-500/50' : 'border-gray-600'} space-y-3 shadow-md">
                   <div class="flex justify-between items-start">
                     <div>
                       <span class="text-[10px] bg-indigo-900 text-indigo-200 px-2 py-0.5 rounded font-bold">${order.isOutUkm ? 'Luar UKM' : 'Dalam UKM'}</span>
+                      ${femaleReqBadge}
                       <h4 class="font-bold text-white text-sm mt-1">${order.customerName || 'Pelanggan'}</h4>
                       <p class="text-[10px] text-gray-400"><i class="fa-solid fa-users"></i> ${orderPassengers} Penumpang</p>
                     </div>
@@ -625,7 +721,6 @@
 
                   <div class="grid grid-cols-2 gap-2 pt-2">
                     <button onclick="rejectOrder('${orderId}')" class="bg-gray-600 hover:bg-gray-500 text-white py-2 rounded-lg text-xs font-bold shadow">Reject</button>
-                    <!-- Parse bookingType kepada modal -->
                     <button onclick="openPriceActionModal('${orderId}', ${Math.round(order.originalPrice || 0)}, '${bType}')" class="${isScheduled ? 'bg-amber-400 hover:bg-amber-300' : 'bg-emerald-500 hover:bg-emerald-400'} text-gray-900 py-2 rounded-lg text-xs font-black shadow">${isScheduled ? 'Accept Berjadual' : 'Accept Segera'}</button>
                   </div>
                 </div>
@@ -722,13 +817,13 @@
 
       finalPriceToSet = Math.round(finalPriceToSet);
 
-      // Logik status berbeza ikut type
       const newStatus = tempBookingType === 'scheduled' ? 'SCHEDULED_ACCEPTED' : 'ACCEPTED';
 
       const updateData = {
         status: newStatus,
         driverId: currentDriver.uid,
         driverName: currentDriver.displayName,
+        driverGender: driverProfileData.gender || 'Lelaki',
         driverPhone: driverProfileData.phone || '',
         driverPhoto: currentDriver.photoURL,
         driverCarModel: driverProfileData.carModel,
@@ -866,4 +961,4 @@
     }
   </script>
 </body>
-</html>>
+</html>
