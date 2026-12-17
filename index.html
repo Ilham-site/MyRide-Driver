@@ -36,6 +36,15 @@
         <i class="fa-brands fa-google mr-1"></i> Log Masuk
       </button>
 
+      <div id="statusToggleContainer" class="hidden flex items-center space-x-2">
+  
+  <!-- TAMBAH INI: Paparan bilangan driver lain yang online -->
+  <div id="otherDriversBadge" class="hidden items-center space-x-1.5 bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 px-2.5 py-1.5 rounded-full text-xs font-bold">
+    <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+    <span id="otherDriversCount">0</span>
+    <span class="hidden sm:inline">lain</span>
+  </div>
+        
       <div id="statusToggleContainer" class="hidden flex items-center space-x-3">
         <div class="flex items-center space-x-2 bg-gray-700 px-3 py-1.5 rounded-full border border-gray-600">
           <span id="statusLabel" class="text-xs font-bold text-red-400">OFFLINE</span>
@@ -439,24 +448,67 @@
     // -----------------------------------------------------------------
     // 3. TOGGLE ONLINE / OFFLINE
     // -----------------------------------------------------------------
-    function toggleOnlineStatus() {
-      isOnline = document.getElementById('driverStatusToggle').checked;
-      const label = document.getElementById('statusLabel');
+let otherDriversListener = null;
 
-      if (isOnline) {
-        label.innerText = "ONLINE";
-        label.className = "text-xs font-bold text-emerald-400";
-        listenForOrders();
-      } else {
-        label.innerText = "OFFLINE";
-        label.className = "text-xs font-bold text-red-400";
-        if (incomingOrdersListener) incomingOrdersListener();
-        document.getElementById('incomingOrdersList').innerHTML = `
-          <div class="text-center py-8 text-gray-500 text-xs">Anda berada dalam mod OFFLINE.</div>
-        `;
-        document.getElementById('orderCountBadge').innerText = `0 Permintaan`;
-      }
-    }
+async function toggleOnlineStatus() {
+  if (!currentDriver) return;
+
+  isOnline = document.getElementById('driverStatusToggle').checked;
+  const label = document.getElementById('statusLabel');
+  const badge = document.getElementById('otherDriversBadge');
+
+  // 1. Kemaskini status isOnline di Firestore
+  try {
+    await db.collection('users').doc(currentDriver.uid).update({
+      isOnline: isOnline,
+      lastOnlineAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  } catch (err) {
+    console.error("Gagal kemaskini status online:", err);
+  }
+
+  // 2. Kemaskini UI & Listener
+  if (isOnline) {
+    label.innerText = "ONLINE";
+    label.className = "text-xs font-bold text-emerald-400";
+    badge.classList.remove('hidden');
+    badge.classList.add('flex');
+    
+    listenForOrders();
+    listenOtherOnlineDrivers();
+  } else {
+    label.innerText = "OFFLINE";
+    label.className = "text-xs font-bold text-red-400";
+    badge.classList.add('hidden');
+    badge.classList.remove('flex');
+
+    if (incomingOrdersListener) incomingOrdersListener();
+    if (otherDriversListener) otherDriversListener();
+
+    document.getElementById('incomingOrdersList').innerHTML = `
+      <div class="text-center py-8 text-gray-500 text-xs">Anda berada dalam mod OFFLINE.</div>
+    `;
+    document.getElementById('orderCountBadge').innerText = `0 Permintaan`;
+  }
+}
+
+// Kira bilangan driver LAIN yang sedang online (tidak termasuk diri sendiri)
+function listenOtherOnlineDrivers() {
+  if (otherDriversListener) otherDriversListener();
+
+  otherDriversListener = db.collection('users')
+    .where('role', '==', 'driver')
+    .where('isOnline', '==', true)
+    .onSnapshot(snapshot => {
+      let otherCount = 0;
+      snapshot.forEach(doc => {
+        if (doc.id !== currentDriver.uid) {
+          otherCount++;
+        }
+      });
+      document.getElementById('otherDriversCount').innerText = otherCount;
+    });
+}
 
     // -----------------------------------------------------------------
     // 4. PEMANTAUAN TUGASAN AKTIF & BERJADUAL
