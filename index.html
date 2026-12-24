@@ -15,9 +15,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-
-  <!-- [CHATBOX] Tambah Firebase Realtime Database -->
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+  <!-- [CHATBOX] Firebase Realtime Database -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 </head>
 <body class="bg-gray-900 text-gray-100 font-sans pb-12">
 
@@ -39,28 +38,27 @@
         <i class="fa-brands fa-google mr-1"></i> Log Masuk
       </button>
 
-<div id="statusToggleContainer" class="hidden flex items-center space-x-2">
-  
-  <!-- TAMBAH INI: Paparan bilangan driver lain yang online -->
-  <div id="otherDriversBadge" class="hidden items-center space-x-1.5 bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 px-2.5 py-1.5 rounded-full text-xs font-bold">
-    <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
-    <span id="otherDriversCount">0</span>
-    <span class="hidden sm:inline">lain</span>
-  </div>
+      <div id="statusToggleContainer" class="hidden flex items-center space-x-2">
+        <!-- Paparan bilangan driver lain yang online -->
+        <div id="otherDriversBadge" class="hidden items-center space-x-1.5 bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 px-2.5 py-1.5 rounded-full text-xs font-bold">
+          <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+          <span id="otherDriversCount">0</span>
+          <span class="hidden sm:inline">lain</span>
+        </div>
 
-  <!-- Butang Toggle Online/Offline sedia ada -->
-  <div class="flex items-center space-x-2 bg-gray-700 px-3 py-1.5 rounded-full border border-gray-600">
-    <span id="statusLabel" class="text-xs font-bold text-red-400">OFFLINE</span>
-    <label class="relative inline-flex items-center cursor-pointer">
-      <input type="checkbox" id="driverStatusToggle" onchange="toggleOnlineStatus()" class="sr-only peer">
-      <div class="w-9 h-5 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
-    </label>
-  </div>
+        <!-- Butang Toggle Online/Offline -->
+        <div class="flex items-center space-x-2 bg-gray-700 px-3 py-1.5 rounded-full border border-gray-600">
+          <span id="statusLabel" class="text-xs font-bold text-red-400">OFFLINE</span>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="driverStatusToggle" onchange="toggleOnlineStatus()" class="sr-only peer">
+            <div class="w-9 h-5 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+          </label>
+        </div>
 
-  <button onclick="googleLogout()" class="bg-rose-700 border border-rose-500 text-white px-3 py-1.5 rounded-lg text-xs hover:bg-rose-600">
-    <i class="fa-solid fa-right-from-bracket"></i>
-  </button>
-</div>
+        <button onclick="googleLogout()" class="bg-rose-700 border border-rose-500 text-white px-3 py-1.5 rounded-lg text-xs hover:bg-rose-600">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -88,15 +86,11 @@
       </div>
     </div>
 
-    <!-- Active Jobs Container (Tugasan Segera / Berlangsung) -->
-    <div id="activeJobsContainer" class="space-y-4">
-      <!-- Tugasan aktif segera akan dipaparkan di sini -->
-    </div>
+    <!-- Active Jobs Container -->
+    <div id="activeJobsContainer" class="space-y-4"></div>
 
-    <!-- Scheduled Jobs Container (Menunggu Masa Berjadual) -->
-    <div id="scheduledJobsContainer" class="hidden space-y-4 bg-gray-800/80 border border-amber-500/50 p-4 rounded-xl shadow-lg mt-4">
-      <!-- Tugasan berjadual yang dah accept tapi belum mula -->
-    </div>
+    <!-- Scheduled Jobs Container -->
+    <div id="scheduledJobsContainer" class="hidden space-y-4 bg-gray-800/80 border border-amber-500/50 p-4 rounded-xl shadow-lg mt-4"></div>
 
     <!-- Incoming Orders List Section -->
     <div class="bg-gray-800 p-5 rounded-xl border border-gray-700 space-y-3">
@@ -189,7 +183,7 @@
     </div>
   </div>
 
-  <!-- Modal Cancel Alert (Bila Customer Batal) -->
+  <!-- Modal Cancel Alert -->
   <div id="cancelAlertModal" class="hidden fixed inset-0 bg-black/80 z-[150] flex items-center justify-center p-4">
     <div class="bg-gray-800 border-2 border-red-500 p-6 rounded-2xl text-center space-y-4 max-w-sm w-full">
       <i class="fa-solid fa-circle-exclamation text-5xl text-red-500"></i>
@@ -210,41 +204,42 @@
       </div>
     </div>
   </div>
+
   <!-- ================= [CHATBOX MODAL DRIVER MULA] ================= -->
-<div id="driverChatModal" class="hidden fixed inset-0 bg-black/80 z-[160] flex items-center justify-center p-4">
-  <div class="bg-gray-800 border border-emerald-500 rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl flex flex-col">
-    <!-- Header -->
-    <div class="bg-gray-900 px-4 py-3 border-b border-gray-700 flex justify-between items-center">
-      <div>
-        <h3 class="text-white font-bold text-sm"><i class="fa-solid fa-comments text-emerald-400 mr-1.5"></i> Chat Pelanggan</h3>
-        <span id="driverChatCustomerName" class="text-[10px] text-gray-400">Nama Pelanggan</span>
-      </div>
-      <button onclick="closeDriverChat()" class="text-gray-400 hover:text-white text-lg px-2">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-
-    <!-- Senarai Mesej -->
-    <div id="driverChatMessages" class="h-64 overflow-y-auto p-3 space-y-2 bg-gray-900/60 text-xs">
-      <p class="text-center text-gray-500 text-[11px] italic">Tiada mesej lagi...</p>
-    </div>
-
-    <!-- Input Mesej -->
-    <div class="p-3 bg-gray-800 border-t border-gray-700">
-      <div class="flex space-x-2">
-        <input type="text" id="driverChatInput" maxlength="300" oninput="updateDriverChatCounter()" onkeypress="if(event.key==='Enter') sendDriverChatMessage()" class="w-full p-2 bg-gray-700 text-white border border-gray-600 rounded-lg text-xs focus:border-emerald-400 outline-none" placeholder="Tulis mesej kepada pelanggan...">
-        <button type="button" onclick="sendDriverChatMessage()" class="bg-emerald-500 text-gray-900 px-3.5 py-2 rounded-lg text-xs font-black hover:bg-emerald-400 transition shrink-0">
-          <i class="fa-solid fa-paper-plane"></i>
+  <div id="driverChatModal" class="hidden fixed inset-0 bg-black/80 z-[160] flex items-center justify-center p-4">
+    <div class="bg-gray-800 border border-emerald-500 rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl flex flex-col">
+      <!-- Header -->
+      <div class="bg-gray-900 px-4 py-3 border-b border-gray-700 flex justify-between items-center">
+        <div>
+          <h3 class="text-white font-bold text-sm"><i class="fa-solid fa-comments text-emerald-400 mr-1.5"></i> Chat Pelanggan</h3>
+          <span id="driverChatCustomerName" class="text-[10px] text-gray-400">Nama Pelanggan</span>
+        </div>
+        <button onclick="closeDriverChat()" class="text-gray-400 hover:text-white text-lg px-2">
+          <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <div class="flex justify-between items-center mt-1.5 px-1">
-        <span class="text-[10px] text-gray-400">Auto-padam 5 minit lepas selesai</span>
-        <span id="driverChatCharCount" class="text-[10px] font-bold text-gray-400">0/300</span>
+
+      <!-- Senarai Mesej -->
+      <div id="driverChatMessages" class="h-64 overflow-y-auto p-3 space-y-2 bg-gray-900/60 text-xs">
+        <p class="text-center text-gray-500 text-[11px] italic">Tiada mesej lagi...</p>
+      </div>
+
+      <!-- Input Mesej -->
+      <div class="p-3 bg-gray-800 border-t border-gray-700">
+        <div class="flex space-x-2">
+          <input type="text" id="driverChatInput" maxlength="300" oninput="updateDriverChatCounter()" onkeypress="if(event.key==='Enter') sendDriverChatMessage()" class="w-full p-2 bg-gray-700 text-white border border-gray-600 rounded-lg text-xs focus:border-emerald-400 outline-none" placeholder="Tulis mesej kepada pelanggan...">
+          <button type="button" onclick="sendDriverChatMessage()" class="bg-emerald-500 text-gray-900 px-3.5 py-2 rounded-lg text-xs font-black hover:bg-emerald-400 transition shrink-0">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+        <div class="flex justify-between items-center mt-1.5 px-1">
+          <span class="text-[10px] text-gray-400">Auto-padam 5 minit lepas selesai</span>
+          <span id="driverChatCharCount" class="text-[10px] font-bold text-gray-400">0/300</span>
+        </div>
       </div>
     </div>
   </div>
-</div>
-<!-- ================= [CHATBOX MODAL DRIVER TAMAT] ================= -->
+  <!-- ================= [CHATBOX MODAL DRIVER TAMAT] ================= -->
 
   <script>
     // -----------------------------------------------------------------
@@ -265,125 +260,124 @@
     const db = firebase.firestore();
 
     // ================= [CHATBOX RTDB LOGIC - DRIVER MULA] =================
-const rtdb = firebase.database();
-let driverChatRef = null;
-let activeDriverChatOrderId = null;
+    const rtdb = firebase.database();
+    let driverChatRef = null;
+    let activeDriverChatOrderId = null;
 
-function updateDriverChatCounter() {
-  const input = document.getElementById('driverChatInput');
-  document.getElementById('driverChatCharCount').innerText = `${input.value.length}/300`;
-}
-
-function openDriverChat(orderId, customerName) {
-  if (driverChatRef) driverChatRef.off();
-
-  activeDriverChatOrderId = orderId;
-  document.getElementById('driverChatCustomerName').innerText = customerName;
-  document.getElementById('driverChatModal').classList.remove('hidden');
-
-  driverChatRef = rtdb.ref(`chats/${orderId}/messages`);
-  driverChatRef.on('value', (snapshot) => {
-    const box = document.getElementById('driverChatMessages');
-    const data = snapshot.val();
-
-    if (!data) {
-      box.innerHTML = `<p class="text-center text-gray-500 text-[11px] italic">Tiada mesej lagi...</p>`;
-      return;
+    function updateDriverChatCounter() {
+      const input = document.getElementById('driverChatInput');
+      document.getElementById('driverChatCharCount').innerText = `${input.value.length}/300`;
     }
 
-    let html = '';
-    Object.values(data).forEach(msg => {
-      const isMe = msg.senderRole === 'driver';
-      const timeStr = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      html += `
-        <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
-          <div class="max-w-[80%] px-3 py-2 rounded-xl shadow-sm ${isMe ? 'bg-emerald-500 text-gray-900 font-medium rounded-br-none' : 'bg-gray-700 text-gray-100 rounded-bl-none'}">
-            <p class="break-words">${escapeHtmlDriverChat(msg.text)}</p>
-            <span class="block text-[9px] mt-1 ${isMe ? 'text-gray-800 text-right' : 'text-gray-400'}">${timeStr}</span>
-          </div>
-        </div>
-      `;
-    });
+    function openDriverChat(orderId, customerName) {
+      if (driverChatRef) driverChatRef.off();
 
-    box.innerHTML = html;
-    box.scrollTop = box.scrollHeight;
-  });
-}
+      activeDriverChatOrderId = orderId;
+      document.getElementById('driverChatCustomerName').innerText = customerName;
+      document.getElementById('driverChatModal').classList.remove('hidden');
 
-function closeDriverChat() {
-  if (driverChatRef) {
-    driverChatRef.off();
-    driverChatRef = null;
-  }
-  activeDriverChatOrderId = null;
-  document.getElementById('driverChatModal').classList.add('hidden');
-}
+      driverChatRef = rtdb.ref(`chats/${orderId}/messages`);
+      driverChatRef.on('value', (snapshot) => {
+        const box = document.getElementById('driverChatMessages');
+        const data = snapshot.val();
 
-function sendDriverChatMessage() {
-  if (!activeDriverChatOrderId || !currentDriver) return;
-  const input = document.getElementById('driverChatInput');
-  const text = input.value.trim();
+        if (!data) {
+          box.innerHTML = `<p class="text-center text-gray-500 text-[11px] italic">Tiada mesej lagi...</p>`;
+          return;
+        }
 
-  if (!text) return;
-  if (text.length > 300) return showToast("Maksimum 300 aksara sahaja.", "error");
+        let html = '';
+        Object.values(data).forEach(msg => {
+          const isMe = msg.senderRole === 'driver';
+          const timeStr = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          html += `
+            <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+              <div class="max-w-[80%] px-3 py-2 rounded-xl shadow-sm ${isMe ? 'bg-emerald-500 text-gray-900 font-medium rounded-br-none' : 'bg-gray-700 text-gray-100 rounded-bl-none'}">
+                <p class="break-words">${escapeHtmlDriverChat(msg.text)}</p>
+                <span class="block text-[9px] mt-1 ${isMe ? 'text-gray-800 text-right' : 'text-gray-400'}">${timeStr}</span>
+              </div>
+            </div>
+          `;
+        });
 
-  rtdb.ref(`chats/${activeDriverChatOrderId}/messages`).push({
-    senderId: currentDriver.uid,
-    senderRole: 'driver',
-    text: text,
-    timestamp: Date.now()
-  });
+        box.innerHTML = html;
+        box.scrollTop = box.scrollHeight;
+      });
+    }
 
-  input.value = '';
-  updateDriverChatCounter();
-}
-
-// Auto-Cleanup 5 minit selepas perjalanan selesai
-function scheduleDriverChatCleanup(orderId) {
-  if (!orderId) return;
-  rtdb.ref(`chats/${orderId}/meta`).set({ completedAt: Date.now() });
-
-  setTimeout(() => {
-    rtdb.ref(`chats/${orderId}`).remove();
-  }, 5 * 60 * 1000); // 5 minit
-}
-
-// Backup Cleanup: Padam mana-mana chat lama > 5 minit jika browser sempat ditutup awal
-function cleanupExpiredChats() {
-  const FIVE_MINS = 5 * 60 * 1000;
-  rtdb.ref('chats').once('value', (snapshot) => {
-    const allChats = snapshot.val();
-    if (!allChats) return;
-    const now = Date.now();
-    Object.keys(allChats).forEach(orderId => {
-      const meta = allChats[orderId].meta;
-      if (meta && meta.completedAt && (now - meta.completedAt > FIVE_MINS)) {
-        rtdb.ref(`chats/${orderId}`).remove();
+    function closeDriverChat() {
+      if (driverChatRef) {
+        driverChatRef.off();
+        driverChatRef = null;
       }
-    });
-  });
-}
+      activeDriverChatOrderId = null;
+      document.getElementById('driverChatModal').classList.add('hidden');
+    }
 
-function escapeHtmlDriverChat(str) {
-  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-// ================= [CHATBOX RTDB LOGIC - DRIVER TAMAT] =================
+    function sendDriverChatMessage() {
+      if (!activeDriverChatOrderId || !currentDriver) return;
+      const input = document.getElementById('driverChatInput');
+      const text = input.value.trim();
+
+      if (!text) return;
+      if (text.length > 300) return showToast("Maksimum 300 aksara sahaja.", "error");
+
+      rtdb.ref(`chats/${activeDriverChatOrderId}/messages`).push({
+        senderId: currentDriver.uid,
+        senderRole: 'driver',
+        text: text,
+        timestamp: Date.now()
+      });
+
+      input.value = '';
+      updateDriverChatCounter();
+    }
+
+    function scheduleDriverChatCleanup(orderId) {
+      if (!orderId) return;
+      rtdb.ref(`chats/${orderId}/meta`).set({ completedAt: Date.now() });
+
+      setTimeout(() => {
+        rtdb.ref(`chats/${orderId}`).remove();
+      }, 5 * 60 * 1000); // 5 minit
+    }
+
+    function cleanupExpiredChats() {
+      const FIVE_MINS = 5 * 60 * 1000;
+      rtdb.ref('chats').once('value', (snapshot) => {
+        const allChats = snapshot.val();
+        if (!allChats) return;
+        const now = Date.now();
+        Object.keys(allChats).forEach(orderId => {
+          const meta = allChats[orderId].meta;
+          if (meta && meta.completedAt && (now - meta.completedAt > FIVE_MINS)) {
+            rtdb.ref(`chats/${orderId}`).remove();
+          }
+        });
+      });
+    }
+
+    function escapeHtmlDriverChat(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    // ================= [CHATBOX RTDB LOGIC - DRIVER TAMAT] =================
 
     const GOOGLE_SHEET_WEBHOOK_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEBAPP_URL"; 
 
     // Driver State
     let currentDriver = null;
     let isOnline = false;
-    let isBusy = false; // Hanya TRUE jika ada tugasan SEGERA sedang berlangsung
+    let isBusy = false;
     let driverProfileData = null; 
     
     let incomingOrdersListener = null;
     let pendingOrderListener = null; 
     let activeJobsListener = null;
+    let otherDriversListener = null;
     let watchedPendingOrderId = null;
     
-    let activeJobs = []; // Untuk pesanan Segera / Aktif
-    let scheduledJobs = []; // Untuk pesanan Berjadual (Menunggu)
+    let activeJobs = [];
+    let scheduledJobs = [];
     
     let driverCancellingIds = new Set(); 
     let tempReportOrderId = null;
@@ -405,7 +399,6 @@ function escapeHtmlDriverChat(str) {
       const clean = fullName.toLowerCase().replace(/[^a-z\s\/]/g, ' ');
       const tokens = clean.split(/\s+/).filter(Boolean);
 
-      // Penanda kuat nama Malaysia (Binti / Bin / A/P / A/L)
       if (tokens.includes('binti') || tokens.includes('bt') || tokens.includes('bte') || clean.includes('a/p') || tokens.includes('ap')) {
         return "Perempuan";
       }
@@ -413,7 +406,6 @@ function escapeHtmlDriverChat(str) {
         return "Lelaki";
       }
 
-      // Kata kunci nama umum Perempuan (Melayu, Cina, India, Antarabangsa)
       const femaleKeywords = [
         'siti', 'nur', 'noor', 'nor', 'nurul', 'puteri', 'putri', 'fatimah', 'aisyah', 'aishah',
         'aminah', 'zainab', 'khadijah', 'mariam', 'maryam', 'hajar', 'sarah', 'sara', 'hana',
@@ -426,7 +418,6 @@ function escapeHtmlDriverChat(str) {
         'rachel', 'michelle', 'jessica', 'emily', 'chloe', 'grace', 'claire', 'amy', 'ashley'
       ];
 
-      // Kata kunci nama umum Lelaki
       const maleKeywords = [
         'muhammad', 'mohammad', 'mohd', 'muhd', 'ahmad', 'amir', 'amirul', 'aiman', 'afiq',
         'akmal', 'alif', 'aliff', 'ariff', 'arif', 'azhar', 'azlan', 'azman', 'danial', 'daniel',
@@ -445,7 +436,6 @@ function escapeHtmlDriverChat(str) {
       tokens.forEach(token => {
         if (femaleKeywords.includes(token)) femaleScore += 2;
         if (maleKeywords.includes(token)) maleScore += 2;
-        // Corak akhiran nama Melayu perempuan (cth: -ah, -irah, -iqah)
         if (token.length > 4 && (token.endsWith('irah') || token.endsWith('iqah') || token.endsWith('iyah') || token.endsWith('ina'))) {
           femaleScore += 1;
         }
@@ -518,18 +508,18 @@ function escapeHtmlDriverChat(str) {
       document.getElementById('loginBtn').classList.add('hidden');
       document.getElementById('statusToggleContainer').classList.remove('hidden');
 
+      cleanupExpiredChats(); // [CHATBOX] Backup padam chat lama > 5 minit
+
       const userRef = db.collection('users').doc(currentDriver.uid);
       const doc = await userRef.get();
       const autoDetectedGender = detectGenderFromName(currentDriver.displayName);
 
       if (!doc.exists || !doc.data().carPlate || !doc.data().phone) {
-        // Set nilai dropdown jantina secara automatik berdasarkan nama
         document.getElementById('regGender').value = autoDetectedGender;
         document.getElementById('firstTimeDriverModal').classList.remove('hidden');
       } else {
         driverProfileData = doc.data();
         
-        // Jika profil lama belum ada field gender, kemaskini secara automatik
         if (!driverProfileData.gender) {
           driverProfileData.gender = autoDetectedGender;
           await userRef.update({ gender: autoDetectedGender });
@@ -592,67 +582,62 @@ function escapeHtmlDriverChat(str) {
     // -----------------------------------------------------------------
     // 3. TOGGLE ONLINE / OFFLINE
     // -----------------------------------------------------------------
-let otherDriversListener = null;
+    async function toggleOnlineStatus() {
+      if (!currentDriver) return;
 
-async function toggleOnlineStatus() {
-  if (!currentDriver) return;
+      isOnline = document.getElementById('driverStatusToggle').checked;
+      const label = document.getElementById('statusLabel');
+      const badge = document.getElementById('otherDriversBadge');
 
-  isOnline = document.getElementById('driverStatusToggle').checked;
-  const label = document.getElementById('statusLabel');
-  const badge = document.getElementById('otherDriversBadge');
+      try {
+        await db.collection('users').doc(currentDriver.uid).update({
+          isOnline: isOnline,
+          lastOnlineAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (err) {
+        console.error("Gagal kemaskini status online:", err);
+      }
 
-  // 1. Kemaskini status isOnline di Firestore
-  try {
-    await db.collection('users').doc(currentDriver.uid).update({
-      isOnline: isOnline,
-      lastOnlineAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-  } catch (err) {
-    console.error("Gagal kemaskini status online:", err);
-  }
+      if (isOnline) {
+        label.innerText = "ONLINE";
+        label.className = "text-xs font-bold text-emerald-400";
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+        
+        listenForOrders();
+        listenOtherOnlineDrivers();
+      } else {
+        label.innerText = "OFFLINE";
+        label.className = "text-xs font-bold text-red-400";
+        badge.classList.add('hidden');
+        badge.classList.remove('flex');
 
-  // 2. Kemaskini UI & Listener
-  if (isOnline) {
-    label.innerText = "ONLINE";
-    label.className = "text-xs font-bold text-emerald-400";
-    badge.classList.remove('hidden');
-    badge.classList.add('flex');
-    
-    listenForOrders();
-    listenOtherOnlineDrivers();
-  } else {
-    label.innerText = "OFFLINE";
-    label.className = "text-xs font-bold text-red-400";
-    badge.classList.add('hidden');
-    badge.classList.remove('flex');
+        if (incomingOrdersListener) incomingOrdersListener();
+        if (otherDriversListener) otherDriversListener();
 
-    if (incomingOrdersListener) incomingOrdersListener();
-    if (otherDriversListener) otherDriversListener();
+        document.getElementById('incomingOrdersList').innerHTML = `
+          <div class="text-center py-8 text-gray-500 text-xs">Anda berada dalam mod OFFLINE.</div>
+        `;
+        document.getElementById('orderCountBadge').innerText = `0 Permintaan`;
+      }
+    }
 
-    document.getElementById('incomingOrdersList').innerHTML = `
-      <div class="text-center py-8 text-gray-500 text-xs">Anda berada dalam mod OFFLINE.</div>
-    `;
-    document.getElementById('orderCountBadge').innerText = `0 Permintaan`;
-  }
-}
+    function listenOtherOnlineDrivers() {
+      if (otherDriversListener) otherDriversListener();
 
-// Kira bilangan driver LAIN yang sedang online (tidak termasuk diri sendiri)
-function listenOtherOnlineDrivers() {
-  if (otherDriversListener) otherDriversListener();
-
-  otherDriversListener = db.collection('users')
-    .where('role', '==', 'driver')
-    .where('isOnline', '==', true)
-    .onSnapshot(snapshot => {
-      let otherCount = 0;
-      snapshot.forEach(doc => {
-        if (doc.id !== currentDriver.uid) {
-          otherCount++;
-        }
-      });
-      document.getElementById('otherDriversCount').innerText = otherCount;
-    });
-}
+      otherDriversListener = db.collection('users')
+        .where('role', '==', 'driver')
+        .where('isOnline', '==', true)
+        .onSnapshot(snapshot => {
+          let otherCount = 0;
+          snapshot.forEach(doc => {
+            if (doc.id !== currentDriver.uid) {
+              otherCount++;
+            }
+          });
+          document.getElementById('otherDriversCount').innerText = otherCount;
+        });
+    }
 
     // -----------------------------------------------------------------
     // 4. PEMANTAUAN TUGASAN AKTIF & BERJADUAL
@@ -730,8 +715,8 @@ function listenOtherOnlineDrivers() {
               <div>
                 <h3 class="font-bold text-sm text-white">${job.customerName || 'Pelanggan'}</h3>
                 <p class="text-xs text-emerald-400 font-bold mt-0.5">
-                <i class="fa-solid fa-phone mr-1"></i> 
-                <a href="tel:${job.customerPhone || ''}" class="underline">${job.customerPhone || 'Tiada No. Telefon'}</a>
+                  <i class="fa-solid fa-phone mr-1"></i> 
+                  <a href="tel:${job.customerPhone || ''}" class="underline">${job.customerPhone || 'Tiada No. Telefon'}</a>
                 </p>
                 <p class="text-[10px] text-gray-400 mt-1"><i class="fa-solid fa-users mr-1"></i> <span>${job.passengerCount || 1}</span> Penumpang</p>
                 <p class="text-xs text-gray-400 italic mt-0.5">"${job.notes || 'Tiada pesanan khas'}"</p>
@@ -747,6 +732,10 @@ function listenOtherOnlineDrivers() {
 
             <!-- Action Buttons -->
             <div class="space-y-2 pt-2">
+              <button onclick="openDriverChat('${job.id}', '${(job.customerName || 'Pelanggan').replace(/'/g, "\\'")}')" class="w-full bg-indigo-600 text-white py-2.5 rounded-lg text-xs font-bold hover:bg-indigo-500 transition">
+                <i class="fa-solid fa-comments mr-1"></i> Chat Dengan Pelanggan
+              </button>
+
               <button onclick="openOpenStreetMapNavigation(${job.pickupLat}, ${job.pickupLng}, ${job.dropoffLat}, ${job.dropoffLng})" class="w-full bg-blue-600 text-white py-2.5 rounded-lg text-xs font-bold hover:bg-blue-500 transition">
                 <i class="fa-solid fa-map-location-dot mr-1"></i> Buka Peta Laluan
               </button>
@@ -766,12 +755,6 @@ function listenOtherOnlineDrivers() {
               <button onclick="openReportModal('${job.id}')" class="w-full bg-red-900/50 text-red-300 border border-red-700 py-2 rounded-lg text-xs font-bold hover:bg-red-900/80">
                 <i class="fa-solid fa-shield-cat mr-1"></i> Laporkan Fake / Scam Order
               </button>
-
-              <!-- [CHATBOX BUTTON] -->
-              <button onclick="openDriverChat('${job.id}', '${(job.customerName || 'Pelanggan').replace(/'/g, "\\'")}')" class="w-full bg-indigo-600 text-white py-2.5 rounded-lg text-xs font-bold hover:bg-indigo-500 transition">
-              <i class="fa-solid fa-comments mr-1"></i> Chat Dengan Pelanggan
-              </button>
-
             </div>
           </div>
         `;
@@ -803,17 +786,22 @@ function listenOtherOnlineDrivers() {
             <div class="pt-1">
               <h4 class="font-bold text-sm text-white">${job.customerName || 'Pelanggan'}</h4>
               <p class="text-xs text-emerald-400 font-bold mt-0.5">
-              <i class="fa-solid fa-phone mr-1"></i> 
-              <a href="tel:${job.customerPhone || ''}" class="underline">${job.customerPhone || 'Tiada No. Telefon'}</a>
+                <i class="fa-solid fa-phone mr-1"></i> 
+                <a href="tel:${job.customerPhone || ''}" class="underline">${job.customerPhone || 'Tiada No. Telefon'}</a>
               </p>
-              <p class="text-xs text-gray-400 mt-1">📍 <strong>Pick Up:</strong> ${job.pickupAddress}</p>
-              <p class="text-xs text-gray-400">🏁 <strong>Drop Off:</strong> ${job.dropoffAddress}</p>
+              <p class="text-xs text-gray-400 mt-1"><strong>Pick Up:</strong> ${job.pickupAddress}</p>
+              <p class="text-xs text-gray-400"><strong>Drop Off:</strong> ${job.dropoffAddress}</p>
               <p class="text-[11px] font-bold text-amber-400 mt-1">Tambang: RM ${Math.round(job.finalPrice || 0)}</p>
             </div>
 
-            <button onclick="startScheduledJob('${job.id}')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 rounded-lg text-xs font-bold transition mt-2 shadow">
-              <i class="fa-solid fa-car-side mr-1"></i> Mula Bergerak Ke Pelanggan Sekarang
-            </button>
+            <div class="space-y-2 mt-2">
+              <button onclick="openDriverChat('${job.id}', '${(job.customerName || 'Pelanggan').replace(/'/g, "\\'")}')" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2 rounded-lg text-xs font-bold transition shadow">
+                <i class="fa-solid fa-comments mr-1"></i> Chat Pelanggan
+              </button>
+              <button onclick="startScheduledJob('${job.id}')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 rounded-lg text-xs font-bold transition shadow">
+                <i class="fa-solid fa-car-side mr-1"></i> Mula Bergerak Ke Pelanggan Sekarang
+              </button>
+            </div>
           </div>
         `;
       });
@@ -831,7 +819,7 @@ function listenOtherOnlineDrivers() {
     }
 
     // -----------------------------------------------------------------
-    // 5. PENGAGIHAN PESANAN MASUK (TERMASUK FILTER DRIVER PEREMPUAN)
+    // 5. PENGAGIHAN PESANAN MASUK
     // -----------------------------------------------------------------
     function listenForOrders() {
       if (incomingOrdersListener) incomingOrdersListener();
@@ -861,11 +849,7 @@ function listenOtherOnlineDrivers() {
             const orderId = doc.id;
 
             if (order.rejectedBy && order.rejectedBy.includes(currentDriver.uid)) return;
-
-            // SEMAKAN KHAS: Jika pelanggan perempuan meminta pemandu perempuan sahaja
-            if (order.preferFemaleDriver === true && driverProfileData.gender !== 'Perempuan') {
-              return;
-            }
+            if (order.preferFemaleDriver === true && driverProfileData.gender !== 'Perempuan') return;
 
             const driverCapacity = driverProfileData.maxPassengers || 4;
             const orderPassengers = order.passengerCount || 1;
@@ -874,18 +858,16 @@ function listenOtherOnlineDrivers() {
             const distToPickup = calculateDistance(driverLocation.lat, driverLocation.lng, order.pickupLat, order.pickupLng);
 
             if (distToPickup <= 2.0 || order.expandedSearch === true) {
-              
               if (order.pingedDriverId && order.pingedDriverId !== currentDriver.uid) return;
 
               if (!order.pingedDriverId) {
-                  db.collection('orders').doc(orderId).update({
-                      pingedDriverId: currentDriver.uid
-                  }).catch(e => console.log("Gagal ping order:", e));
-                  return; 
+                db.collection('orders').doc(orderId).update({
+                  pingedDriverId: currentDriver.uid
+                }).catch(e => console.log("Gagal ping order:", e));
+                return; 
               }
 
               watchPendingOrder(orderId);
-
               visibleOrders++;
               
               const bType = order.bookingType || 'now';
@@ -916,9 +898,9 @@ function listenOtherOnlineDrivers() {
 
                   <div class="text-xs space-y-1 text-gray-300 border-t border-gray-600 pt-2 mt-2">
                     <p class="mb-1">${timeDisplay}</p>
-                    <p class="mt-1">📍 <strong>Pick Up:</strong> ${order.pickupAddress || 'Tidak dinyatakan'}</p>
-                    <p>🏁 <strong>Drop Off:</strong> ${order.dropoffAddress || 'Tidak dinyatakan'}</p>
-                    ${order.notes ? `<p class="italic text-amber-200 bg-amber-900/30 p-1.5 rounded mt-1">💬 "${order.notes}"</p>` : ''}
+                    <p class="mt-1"><strong>Pick Up:</strong> ${order.pickupAddress || 'Tidak dinyatakan'}</p>
+                    <p><strong>Drop Off:</strong> ${order.dropoffAddress || 'Tidak dinyatakan'}</p>
+                    ${order.notes ? `<p class="italic text-amber-200 bg-amber-900/30 p-1.5 rounded mt-1">"${order.notes}"</p>` : ''}
                   </div>
 
                   <div class="grid grid-cols-2 gap-2 pt-2">
@@ -936,27 +918,27 @@ function listenOtherOnlineDrivers() {
     }
 
     function watchPendingOrder(orderId) {
-        if (watchedPendingOrderId === orderId) return;
-        if (pendingOrderListener) pendingOrderListener();
-        watchedPendingOrderId = orderId;
+      if (watchedPendingOrderId === orderId) return;
+      if (pendingOrderListener) pendingOrderListener();
+      watchedPendingOrderId = orderId;
 
-        pendingOrderListener = db.collection('orders').doc(orderId).onSnapshot(doc => {
-            if (doc.exists) {
-                const data = doc.data();
+      pendingOrderListener = db.collection('orders').doc(orderId).onSnapshot(doc => {
+        if (doc.exists) {
+          const data = doc.data();
 
-                if (data.pingedDriverId !== currentDriver.uid && data.driverId !== currentDriver.uid) {
-                    if (pendingOrderListener) pendingOrderListener();
-                    watchedPendingOrderId = null;
-                    return; 
-                }
+          if (data.pingedDriverId !== currentDriver.uid && data.driverId !== currentDriver.uid) {
+            if (pendingOrderListener) pendingOrderListener();
+            watchedPendingOrderId = null;
+            return; 
+          }
 
-                if (data.status === 'CANCELLED' && !driverCancellingIds.has(orderId)) {
-                    document.getElementById('cancelAlertModal').classList.remove('hidden');
-                    if (pendingOrderListener) pendingOrderListener();
-                    watchedPendingOrderId = null;
-                }
-            }
-        });
+          if (data.status === 'CANCELLED' && !driverCancellingIds.has(orderId)) {
+            document.getElementById('cancelAlertModal').classList.remove('hidden');
+            if (pendingOrderListener) pendingOrderListener();
+            watchedPendingOrderId = null;
+          }
+        }
+      });
     }
 
     function calculateDistance(lat1, lon1, lat2, lon2) {
@@ -1018,7 +1000,6 @@ function listenOtherOnlineDrivers() {
       }
 
       finalPriceToSet = Math.round(finalPriceToSet);
-
       const newStatus = tempBookingType === 'scheduled' ? 'SCHEDULED_ACCEPTED' : 'ACCEPTED';
 
       const updateData = {
@@ -1084,8 +1065,8 @@ function listenOtherOnlineDrivers() {
     // 7. TINDAKAN PADA TUGASAN AKTIF
     // -----------------------------------------------------------------
     function acknowledgeCustomerCancel() {
-        document.getElementById('cancelAlertModal').classList.add('hidden');
-        closePriceModal(); 
+      document.getElementById('cancelAlertModal').classList.add('hidden');
+      closePriceModal(); 
     }
 
     function openOpenStreetMapNavigation(pickLat, pickLng, dropLat, dropLng) {
@@ -1110,19 +1091,22 @@ function listenOtherOnlineDrivers() {
       const doc = await db.collection('orders').doc(orderId).get();
       await db.collection('orders').doc(orderId).update({ status: 'COMPLETED' });
       
+      scheduleDriverChatCleanup(orderId); // [CHATBOX] Auto-padam selepas 5 minit
+      closeDriverChat();
+
       showToast("Selesai! Terima Kasih.", "success");
       syncToGoogleSheet(doc.data(), 'COMPLETED');
     }
 
     function openReportModal(orderId) {
-        tempReportOrderId = orderId;
-        document.getElementById('reportReason').value = '';
-        document.getElementById('reportModal').classList.remove('hidden');
+      tempReportOrderId = orderId;
+      document.getElementById('reportReason').value = '';
+      document.getElementById('reportModal').classList.remove('hidden');
     }
     
     function closeReportModal() {
-        document.getElementById('reportModal').classList.add('hidden');
-        tempReportOrderId = null;
+      document.getElementById('reportModal').classList.add('hidden');
+      tempReportOrderId = null;
     }
 
     async function submitReportOrder() {
@@ -1134,6 +1118,9 @@ function listenOtherOnlineDrivers() {
       const doc = await db.collection('orders').doc(tempReportOrderId).get();
       await db.collection('orders').doc(tempReportOrderId).update({ status: 'CANCELLED', cancelReason: reason });
       
+      scheduleDriverChatCleanup(tempReportOrderId); // [CHATBOX] Auto-padam selepas 5 minit
+      closeDriverChat();
+
       showToast("Laporan telah dihantar. Pesanan ditamatkan.", "success");
       syncToGoogleSheet(doc.data(), `SCAM REPORT: ${reason}`);
       
