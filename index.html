@@ -35,8 +35,15 @@
     <!-- Online/Offline & Logout -->
     <div class="flex items-center space-x-3">
       <button id="loginBtn" onclick="googleLogin()" class="bg-amber-400 text-gray-900 font-bold px-3 py-1.5 rounded-lg text-xs hover:bg-amber-300">
-        <i class="fa-brands fa-google mr-1"></i> Log Masuk
+        <i class="fa-brands fa-google mr-1"></i> Log Masuk Android
       </button>
+      <button onclick="openIphoneDriverSignup()" class="bg-emerald-500 text-gray-900 font-bold px-2.5 py-1.5 rounded-lg text-xs hover:bg-emerald-400">
+          <i class="fa-brands fa-apple mr-1"></i> Sign Up IPhone
+        </button>
+        <button onclick="openIphoneDriverLogin()" class="bg-indigo-500 text-white font-bold px-2.5 py-1.5 rounded-lg text-xs hover:bg-indigo-400">
+          <i class="fa-brands fa-apple mr-1"></i> Log In IPhone
+        </button>
+    </div>
 
       <div id="statusToggleContainer" class="hidden flex items-center space-x-2">
         <!-- Paparan bilangan driver lain yang online -->
@@ -146,6 +153,89 @@
     </div>
   </div>
 
+  <!-- [BARU] Modal Sign Up Driver (iPhone User) -->
+  <div id="iphoneDriverSignupModal" class="hidden fixed inset-0 bg-black/80 z-[110] flex items-center justify-center p-4">
+    <div class="bg-gray-800 border border-emerald-500 p-5 rounded-2xl shadow-2xl w-full max-w-sm space-y-2.5 max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center">
+        <h2 class="text-base font-bold text-emerald-400"><i class="fa-brands fa-apple mr-1"></i> Sign Up Driver (iPhone)</h2>
+        <button onclick="closeIphoneDriverModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <p class="text-[10px] text-gray-400">Wajib guna email <strong class="text-amber-400">@siswa.ukm.edu.my</strong> atau <strong class="text-amber-400">@ukm.my</strong>.</p>
+
+      <div id="ipDriverSignupError" class="hidden bg-red-900/60 border border-red-500 text-red-200 text-xs p-2 rounded-lg font-semibold"></div>
+
+      <div>
+        <label class="text-xs font-bold text-gray-300 block mb-1">Alamat Email UKM</label>
+        <input type="email" id="ipDrvEmail" oninput="extractDriverNameFromEmail()" class="w-full p-2 border border-gray-600 rounded-lg bg-gray-700 text-white text-sm focus:border-emerald-400 focus:outline-none" placeholder="Cth: a123456@siswa.ukm.edu.my">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-gray-300 block mb-1">Nama Penuh <span class="text-[10px] text-emerald-400 font-normal">(Auto-extract, boleh ubah)</span></label>
+        <input type="text" id="ipDrvName" class="w-full p-2 border border-gray-600 rounded-lg bg-gray-700 text-white text-sm focus:border-emerald-400 focus:outline-none" placeholder="Nama penuh anda">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-gray-300 block mb-1">Password</label>
+        <input type="password" id="ipDrvPassword" class="w-full p-2 border border-gray-600 rounded-lg bg-gray-700 text-white text-sm focus:border-emerald-400 focus:outline-none" placeholder="Minimum 6 aksara">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-gray-300 block mb-1">Jantina <span class="text-[10px] text-emerald-400 font-normal">(Auto-detect dari nama)</span></label>
+        <select id="ipDrvGender" class="w-full p-2 border border-gray-600 rounded-lg bg-gray-700 text-white text-sm focus:border-emerald-400 focus:outline-none">
+          <option value="Lelaki">Lelaki</option>
+          <option value="Perempuan">Perempuan</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-xs font-bold text-gray-300 block mb-1">No. Telefon</label>
+        <input type="tel" id="ipDrvPhone" class="w-full p-2 border border-gray-600 rounded-lg bg-gray-700 text-white text-sm focus:border-emerald-400 focus:outline-none" placeholder="Cth: 0123456789">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-gray-300 block mb-1">Model Kenderaan</label>
+        <input type="text" id="ipDrvCarModel" class="w-full p-2 border border-gray-600 rounded-lg bg-gray-700 text-white text-sm focus:border-emerald-400 focus:outline-none" placeholder="Cth: Perodua Myvi">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-gray-300 block mb-1">Warna Kenderaan</label>
+        <input type="text" id="ipDrvCarColor" class="w-full p-2 border border-gray-600 rounded-lg bg-gray-700 text-white text-sm focus:border-emerald-400 focus:outline-none" placeholder="Cth: Merah, Putih...">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-gray-300 block mb-1">Nombor Plat</label>
+        <input type="text" id="ipDrvCarPlate" class="w-full p-2 border border-gray-600 rounded-lg bg-gray-700 text-white text-sm focus:border-emerald-400 focus:outline-none uppercase" placeholder="Cth: VAA 1234">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-gray-300 block mb-1">Kapasiti Penumpang Maksimum</label>
+        <input type="number" id="ipDrvMaxPassengers" min="1" class="w-full p-2 border border-gray-600 rounded-lg bg-gray-700 text-white text-sm focus:border-emerald-400 focus:outline-none" placeholder="Cth: 4">
+      </div>
+
+      <button onclick="saveIphoneDriverSignup()" class="w-full bg-emerald-500 text-gray-900 font-bold py-2.5 rounded-lg hover:bg-emerald-400 mt-2 shadow-lg">
+        Save & Daftar Pemandu
+      </button>
+    </div>
+  </div>
+
+  <!-- [BARU] Modal Log In Driver (iPhone User) -->
+  <div id="iphoneDriverLoginModal" class="hidden fixed inset-0 bg-black/80 z-[110] flex items-center justify-center p-4">
+    <div class="bg-gray-800 border border-indigo-500 p-6 rounded-2xl shadow-2xl w-full max-w-sm space-y-4">
+      <div class="flex justify-between items-center">
+        <h2 class="text-base font-bold text-indigo-400"><i class="fa-brands fa-apple mr-1"></i> Log In Driver (iPhone)</h2>
+        <button onclick="closeIphoneDriverModals()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <p class="text-[11px] text-gray-400">Masukkan email UKM dan password yang telah didaftarkan.</p>
+
+      <div id="ipDriverLoginError" class="hidden bg-red-900/60 border border-red-500 text-red-200 text-xs p-2.5 rounded-lg font-semibold"></div>
+
+      <div>
+        <label class="text-xs font-bold text-gray-300 block mb-1">Alamat Email UKM</label>
+        <input type="email" id="ipDrvLoginEmail" class="w-full p-2 border border-gray-600 rounded-lg bg-gray-700 text-white text-sm focus:border-indigo-400 focus:outline-none" placeholder="a123456@siswa.ukm.edu.my">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-gray-300 block mb-1">Password</label>
+        <input type="password" id="ipDrvLoginPassword" class="w-full p-2 border border-gray-600 rounded-lg bg-gray-700 text-white text-sm focus:border-indigo-400 focus:outline-none" placeholder="Masukkan password">
+      </div>
+
+      <button onclick="submitIphoneDriverLogin()" class="w-full bg-indigo-500 text-white font-bold py-2.5 rounded-lg hover:bg-indigo-400 shadow-lg">
+        Log Masuk
+      </button>
+    </div>
+  </div>
+  
   <!-- Modal Accept Order & Price Negotiation -->
   <div id="priceActionModal" class="hidden fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4">
     <div class="bg-gray-800 border border-amber-500 p-6 rounded-2xl w-full max-w-sm space-y-4">
@@ -577,6 +667,149 @@
       showToast("Profil kenderaan berjaya disimpan!", "success");
       updateAcceptanceRateUI();
       listenForActiveJobs();
+    }
+
+    // -----------------------------------------------------------------
+    // [BARU] IPHONE DRIVER SIGN UP & LOG IN (EMAIL UKM & PASSWORD)
+    // -----------------------------------------------------------------
+    function openIphoneDriverSignup() {
+      document.getElementById('ipDriverSignupError').classList.add('hidden');
+      document.getElementById('iphoneDriverSignupModal').classList.remove('hidden');
+    }
+
+    function openIphoneDriverLogin() {
+      document.getElementById('ipDriverLoginError').classList.add('hidden');
+      document.getElementById('iphoneDriverLoginModal').classList.remove('hidden');
+    }
+
+    function closeIphoneDriverModals() {
+      document.getElementById('iphoneDriverSignupModal').classList.add('hidden');
+      document.getElementById('iphoneDriverLoginModal').classList.add('hidden');
+    }
+
+    // Auto-extract nama & auto-detect jantina daripada email
+    function extractDriverNameFromEmail() {
+      const email = document.getElementById('ipDrvEmail').value.trim();
+      if (!email.includes('@')) return;
+      const prefix = email.split('@')[0];
+      const cleanName = prefix
+        .replace(/[._-]+/g, ' ')
+        .replace(/\b\w/g, char => char.toUpperCase());
+      document.getElementById('ipDrvName').value = cleanName;
+      document.getElementById('ipDrvGender').value = detectGenderFromName(cleanName);
+    }
+
+    async function saveIphoneDriverSignup() {
+      const email = document.getElementById('ipDrvEmail').value.trim().toLowerCase();
+      const name = document.getElementById('ipDrvName').value.trim();
+      const password = document.getElementById('ipDrvPassword').value;
+      const gender = document.getElementById('ipDrvGender').value;
+      const phone = document.getElementById('ipDrvPhone').value.trim();
+      const model = document.getElementById('ipDrvCarModel').value.trim();
+      const color = document.getElementById('ipDrvCarColor').value.trim();
+      const plate = document.getElementById('ipDrvCarPlate').value.trim().toUpperCase();
+      const maxPass = document.getElementById('ipDrvMaxPassengers').value;
+      const errBox = document.getElementById('ipDriverSignupError');
+
+      errBox.classList.add('hidden');
+
+      if (!email || !name || !password || !gender || !phone || !model || !color || !plate || !maxPass) {
+        errBox.innerText = "Sila lengkapkan semua maklumat!";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!isAllowedUkmEmail(email)) {
+        errBox.innerText = "Akses ditolak! Hanya email @siswa.ukm.edu.my atau @ukm.my sahaja dibenarkan.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (password.length < 6) {
+        errBox.innerText = "Password mesti sekurang-kurangnya 6 aksara.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const cred = await auth.createUserWithEmailAndPassword(email, password);
+        const user = cred.user;
+
+        const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=f59e0b&color=111827`;
+        await user.updateProfile({
+          displayName: name,
+          photoURL: avatarUrl
+        });
+
+        const data = {
+          uid: user.uid,
+          name: name,
+          email: email,
+          gender: gender,
+          phone: phone,
+          role: 'driver',
+          carModel: `${model} (${color})`,
+          carPlate: plate,
+          maxPassengers: parseInt(maxPass),
+          totalOrders: 0,
+          acceptedOrders: 0,
+          deviceType: 'iphone',
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        // Simpan ke 'users' (supaya sistem utama jalan) & salinan ke 'iphone_users'
+        await db.collection('users').doc(user.uid).set(data, { merge: true });
+        await db.collection('iphone_users').doc(user.uid).set(data, { merge: true });
+
+        driverProfileData = data;
+        updateGenderBadgeUI(gender);
+        closeIphoneDriverModals();
+        document.getElementById('firstTimeDriverModal').classList.add('hidden');
+        showToast("Profil pemandu berjaya didaftarkan!", "success");
+        updateAcceptanceRateUI();
+        listenForActiveJobs();
+      } catch (err) {
+        if (err.code === 'auth/email-already-in-use') {
+          errBox.innerText = "Ralat: Akaun untuk email ini sudah wujud! Sila tekan Log In.";
+        } else if (err.code === 'auth/invalid-email') {
+          errBox.innerText = "Ralat: Format alamat email tidak sah.";
+        } else {
+          errBox.innerText = "Ralat: " + err.message;
+        }
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    async function submitIphoneDriverLogin() {
+      const email = document.getElementById('ipDrvLoginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('ipDrvLoginPassword').value;
+      const errBox = document.getElementById('ipDriverLoginError');
+
+      errBox.classList.add('hidden');
+
+      if (!email || !password) {
+        errBox.innerText = "Sila masukkan email dan password.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!isAllowedUkmEmail(email)) {
+        errBox.innerText = "Akses ditolak! Hanya email @siswa.ukm.edu.my atau @ukm.my sahaja dibenarkan.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        await auth.signInWithEmailAndPassword(email, password);
+        closeIphoneDriverModals();
+      } catch (err) {
+        if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+          errBox.innerText = "Email atau password tidak tepat.";
+        } else {
+          errBox.innerText = "Ralat Log Masuk: " + err.message;
+        }
+        errBox.classList.remove('hidden');
+      }
     }
 
     // -----------------------------------------------------------------
